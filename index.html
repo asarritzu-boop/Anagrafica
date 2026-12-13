@@ -1070,6 +1070,7 @@
         #scuola-tabella .sc-chk { width:20px; height:20px; margin:0; }
         #scuola-tabella th.sc-idonei { width:20%; background:#d39e00; }
         #scuola-tabella td.sc-idonei { background:#FFF3CD; font-weight:700; font-size:11px; }
+                #scuola-tabella td.sc-ok { background:#28A745; color:white; }
     </style>
     <div id="scuola-wrap">
         <div class="ios-header no-print">
@@ -5361,7 +5362,7 @@ function renderScuola() {
             html += '<td><input type="checkbox" class="sc-chk" data-id="' + id + '" data-anno="' + a + '"'
                 + (si ? ' checked' : '') + ' onchange="scuolaSpunta(this)"></td>';
         });
-        html += '<td class="sc-idonei">' + (prossimo <= cur ? '✔ Idoneo' : 'dal ' + prossimo) + '</td></tr>';
+                html += '<td class="sc-idonei' + (prossimo <= cur ? ' sc-ok' : '') + '">' + (prossimo <= cur ? '✔ Idoneo' : 'dal ' + prossimo) + '</td></tr>';
     });
 
     if (!pionieri.length) html += '<tr><td colspan="7">Nessun Pioniere Regolare in archivio.</td></tr>';
