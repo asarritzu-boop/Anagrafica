@@ -1057,26 +1057,30 @@
 </div>
 </div>
 <!-- ===== SCHERMATA SCUOLA PIONIERI ===== -->
-<div id="scuola-screen" style="display:none; background:#F2F2F7; min-height:100vh;">
+<div id="scuola-screen" style="display:none; background:#F2F2F7;">
     <style>
-        #scuola-tabella { border-collapse:collapse; background:white; font-size:13px; margin:0 auto; }
-        #scuola-tabella th, #scuola-tabella td { border:1px solid #D1D1D6; padding:8px 6px; text-align:center; }
-        #scuola-tabella th { background:#80242a; color:white; }
-        #scuola-tabella .sc-nome { position:sticky; left:0; text-align:left; min-width:125px; }
-        #scuola-tabella td.sc-nome { background:white; }
-        #scuola-tabella input[type="month"] { width:125px; font-size:12px; }
-        #scuola-tabella .sc-chk { width:22px; height:22px; }
-        #scuola-tabella th.sc-idonei { background:#d39e00; }
-        #scuola-tabella td.sc-idonei { background:#FFF3CD; font-weight:700; white-space:nowrap; }
+        #scuola-wrap { display:flex; flex-direction:column; height:100vh; height:100dvh; }
+        #scuola-wrap .ios-header { flex-shrink:0; }
+        #scuola-scroll { flex:1; min-height:0; overflow-y:auto; padding:0 4px 90px; }
+        #scuola-tabella { width:100%; table-layout:fixed; border-collapse:separate; border-spacing:0; background:white; font-size:12px; }
+        #scuola-tabella th, #scuola-tabella td { border-right:1px solid #D1D1D6; border-bottom:1px solid #D1D1D6; padding:8px 1px; text-align:center; }
+        #scuola-tabella th { position:sticky; top:0; z-index:2; background:#80242a; color:white; font-size:11px; }
+        #scuola-tabella th.sc-nome { width:30%; }
+        #scuola-tabella .sc-nome { text-align:left; padding-left:5px; overflow-wrap:break-word; }
+        #scuola-tabella .sc-chk { width:20px; height:20px; margin:0; }
+        #scuola-tabella th.sc-idonei { width:20%; background:#d39e00; }
+        #scuola-tabella td.sc-idonei { background:#FFF3CD; font-weight:700; font-size:11px; }
     </style>
-    <div class="ios-header no-print">
-        <button class="btn btn-secondary" style="width:auto; padding:8px 15px;" onclick="chiudiScuolaPionieri()">← Indietro</button>
-        <span style="font-weight:700; font-size:16px; color:#80242a;">SCUOLA PIONIERI</span>
-        <span style="width:80px;"></span>
-    </div>
-    <div id="scuola-stato" style="text-align:center; font-size:12px; padding:8px; min-height:16px;"></div>
-    <div style="overflow-x:auto; padding:0 8px 30px;">
-        <table id="scuola-tabella"></table>
+    <div id="scuola-wrap">
+        <div class="ios-header no-print">
+            <button class="btn btn-secondary" style="width:auto; padding:8px 15px;" onclick="chiudiScuolaPionieri()">← Indietro</button>
+            <span style="font-weight:700; font-size:16px; color:#80242a;">SCUOLA PIONIERI</span>
+            <span style="width:80px;"></span>
+        </div>
+        <div id="scuola-stato" style="text-align:center; font-size:12px; padding:8px; min-height:16px;"></div>
+        <div id="scuola-scroll">
+            <table id="scuola-tabella"></table>
+        </div>
     </div>
 </div>
 <div id="help-screen" style="display: none;">
@@ -5161,7 +5165,7 @@ async function inviaScuolaCloud() {
             if (!l) return;
             const c = cloud.find(p => String(p.id) === id);
             if (c) {
-                c.pio_dal = l.pio_dal || '';
+                
                 c.scuola_pionieri = l.scuola_pionieri || [];
             } else cloud.push(l);
         });
@@ -5314,11 +5318,7 @@ function annoServizioCorrente() {
 
 function annoIdoneita(p) {
     var anni = p.scuola_pionieri || [];
-    if (anni.length) return Math.max.apply(null, anni) + 5;
-    if (!p.pio_dal) return 0; // data sconosciuta: idoneo subito
-    var d = p.pio_dal.split('-'), anno = Number(d[0]), mese = Number(d[1]);
-    var servizio = mese >= 9 ? anno + 1 : anno;
-    return mese === 9 ? servizio : servizio + 1;
+    return anni.length ? Math.max.apply(null, anni) + 5 : 0; // 0 = idoneo subito
 }
 
 function apriScuolaPionieri() {
@@ -5355,8 +5355,7 @@ function renderScuola() {
 
     pionieri.forEach(function(p) {
         var id = esc(p.id), prossimo = annoIdoneita(p);
-                html += '<tr><td class="sc-nome"><b>' + esc(cognomeNome(p.nome_cognome)) + '</b><br><small>Pioniere dal</small><br>'
-            + '<input type="month" data-id="' + id + '" value="' + esc(p.pio_dal) + '" onchange="scuolaData(this)"></td>';
+                        html += '<tr><td class="sc-nome"><b>' + esc(cognomeNome(p.nome_cognome)) + '</b></td>';
         anni.forEach(function(a) {
             var si = (p.scuola_pionieri || []).indexOf(a) >= 0;
             html += '<td><input type="checkbox" class="sc-chk" data-id="' + id + '" data-anno="' + a + '"'
@@ -5378,10 +5377,6 @@ function salvaCampoScuola(id, modifica) {
     renderScuola();
     if (window.salvaScuolaCloud) window.salvaScuolaCloud(id);
     else document.getElementById('scuola-stato').textContent = '⚠️ Salvato solo sul telefono: Cloud non disponibile';
-}
-
-function scuolaData(el) {
-    salvaCampoScuola(el.dataset.id, function(p) { p.pio_dal = el.value; });
 }
 
 function scuolaSpunta(el) {
