@@ -714,12 +714,11 @@
         </div>
         <div class="list-container">
             <h2 id="list-title" style="text-align:center; margin:10px 0 20px; font-size:22px;"></h2>
-            <div style="margin: 0 20px 10px 20px; text-align:center;">
+                        <div style="margin: 0 20px 10px 20px; display:flex; justify-content:center; gap:8px; flex-wrap:wrap;">
     <button onclick="apriStatistiche()" style="background:#80242a; color:white; border:none; border-radius:10px; padding:7px 18px; font-size:13px; font-weight:700; cursor:pointer; height:34px; letter-spacing:0.5px;">STATISTICHE</button>
-</div>
-<div style="margin: 0 20px 10px 20px; text-align:center;">
     <button onclick="apriScuolaPionieri()" style="background:#80242a; color:white; border:none; border-radius:10px; padding:7px 18px; font-size:13px; font-weight:700; cursor:pointer; height:34px; letter-spacing:0.5px;">SCUOLA PIONIERI</button>
 </div>
+
             <div style="position:relative; margin: 0 20px 20px 20px;">
     <input type="text" class="search-bar" id="main-search-input" placeholder="Cerca proclamatore..." onkeyup="renderList()" style="margin:0; width:100%; padding-right:40px;">
     <button onclick="document.getElementById('main-search-input').value=''; renderList();" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; font-size:18px; color:#8E8E93; cursor:pointer; line-height:1;">✕</button>
