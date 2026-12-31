@@ -527,7 +527,47 @@
         margin-top: 0 !important;
     }
                     }
-        
+
+        /* ===== Home Anagrafica, testata bordeaux ===== */
+#home-screen{justify-content:flex-start;align-items:stretch;padding:0;min-height:100vh;min-height:100dvh;background:#f7f4f5;text-align:left;color:#2a1418}
+#home-screen button{font-family:inherit;cursor:pointer;border:0;margin:0;width:auto;display:flex;align-items:center;gap:10px;background:#fff;color:inherit;text-align:left}
+#home-screen button:active{opacity:.75}
+#home-screen .an-ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#home-screen b{display:block;font-weight:600}
+#home-screen small{display:block;font-size:13px;opacity:.85;margin-top:2px}
+#home-screen .an-testata{background:#80242a;color:#fff;border-radius:0 0 28px 28px;padding:calc(28px + env(safe-area-inset-top)) 0 20px}
+#home-screen .an-wrap{width:100%;max-width:1040px;margin:0 auto;padding-left:20px;padding-right:20px;box-sizing:border-box}
+#home-screen .an-top{display:flex;align-items:center;gap:8px}
+#home-screen h1{flex:1;margin:0;font-size:22px;line-height:1.15;color:#fff}
+#home-screen .an-tondo{width:44px;height:44px;padding:0;justify-content:center;border-radius:22px;background:rgba(255,255,255,.14);font-size:20px}
+#home-screen .an-azioni{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+#home-screen .an-card{flex:1 1 300px;gap:16px;padding:clamp(18px,3vh,36px) 18px;border-radius:18px;background:rgba(255,255,255,.12);font-size:22px}
+#home-screen .an-card .an-ic{width:32px;height:32px}
+#home-screen .an-nuovo{flex:1 1 260px;justify-content:center;min-height:52px;border-radius:14px;color:#80242a;font-size:16px;font-weight:700}
+#home-screen .an-corpo{flex:1 0 auto;display:flex;flex-direction:column;gap:14px;padding-top:14px;padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+#home-screen .an-voci{flex:1 0 auto;display:flex;flex-direction:column;gap:8px}
+#home-screen .an-voci button{flex:1 0 auto;min-height:64px;gap:16px;padding:8px 16px;border-radius:16px;font-size:clamp(16px,2.1vh,20px)}
+#home-screen .an-voci .an-ic{width:clamp(22px,3.2vh,32px);height:clamp(22px,3.2vh,32px)}
+#home-screen .an-lato{display:flex;flex-direction:column;gap:10px}
+#home-screen h2{margin:0;font-size:14px;color:#5a5e70}
+#home-screen .an-strumenti{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#home-screen .an-strumenti button{flex-direction:column;justify-content:center;gap:4px;min-height:64px;padding:4px;border-radius:12px;font-size:12px;font-weight:600}
+#home-screen .an-dati{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#home-screen .an-dati button{min-height:52px;padding:0 12px;border:1px solid #e3e4ec;border-radius:12px;font-size:14px;font-weight:500}
+#home-screen .an-estrattore{display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;border:1px solid #c9cbda;border-radius:12px;color:#80242a;font-weight:600;text-decoration:none}
+#home-screen .an-conto{display:flex;align-items:center;gap:28px;margin-top:auto;min-height:56px;padding-right:72px;border-top:1px solid #dddee6}
+#home-screen .an-conto button{background:none;padding:0;min-height:44px;font-weight:600;color:#80242a}
+#home-screen .an-conto .an-rischio{color:#b3261e}
+@media (min-width:800px){
+  #home-screen .an-testata{border-radius:0;padding-bottom:40px}
+  #home-screen h1{font-size:30px}
+  #home-screen .an-azioni{margin-top:40px}
+  #home-screen .an-card{font-size:32px;gap:24px}
+  #home-screen .an-nuovo{flex:0 0 280px}
+  #home-screen .an-corpo{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding-top:32px}
+  #home-screen .an-voci{gap:14px}
+}
+
 </style>
 </head>
 <body>
@@ -633,21 +673,62 @@
 <hr>
 <!-- Pulsanti Backup locale -->
 <div style="display:flex; gap:8px;">
-    <button class="btn btn-secondary" style="font-size:13px; padding:10px 12px;" onclick="exportData()">Esporta Backup</button>
-    <button class="btn btn-secondary" style="font-size:13px; padding:10px 12px;" onclick="document.getElementById('importFile').click()">Importa Backup</button>
+<svg style="display:none">
+  <symbol id="an-all" viewBox="0 0 24 24"><path d="M6 8a3 3 0 106 0 3 3 0 10-6 0M3 20c1-8 11-8 12 0M15 6a3 3 0 010 5M18 20q0-5-3-6"/></symbol>
+  <symbol id="an-grp" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="an-rep" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM9 17v-4M12 17v-7M15 17v-2"/></symbol>
+  <symbol id="an-arc" viewBox="0 0 24 24"><path d="M3 5h18v4H3zM5 9v11h14V9M10 13h4"/></symbol>
+  <symbol id="an-sync" viewBox="0 0 24 24"><path d="M19 8a8 8 0 00-14 2M5 4v6h6M5 16a8 8 0 0014-2M19 20v-6h-6"/></symbol>
+  <symbol id="an-dup" viewBox="0 0 24 24"><path d="M8 8h11v11H8zM16 4H5v12"/></symbol>
+  <symbol id="an-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 006 0l3-3a4 4 0 00-6-6l-1 1M14 10a4 4 0 00-6 0l-3 3a4 4 0 006 6l1-1"/></symbol>
+  <symbol id="an-key" viewBox="0 0 24 24"><path d="M4 15a4 4 0 108 0 4 4 0 10-8 0M11 12l9-9M17 6l3 3"/></symbol>
+  <symbol id="an-up" viewBox="0 0 24 24"><path d="M12 15V5M8 9l4-4 4 4M5 19h14"/></symbol>
+  <symbol id="an-dn" viewBox="0 0 24 24"><path d="M12 5v10M8 11l4 4 4-4M5 19h14"/></symbol>
+  <symbol id="an-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></symbol>
+</svg>
+<div class="an-testata">
+  <div class="an-wrap">
+    <div class="an-top">
+      <h1>Anagrafica Congregazione</h1>
+      <button class="an-tondo" onclick="openHelp()" aria-label="Guida">?</button>
+      <button class="an-tondo" onclick="shareApp()" aria-label="Condividi"><svg class="an-ic"><use href="#an-up"/></svg></button>
+    </div>
+    <div class="an-azioni">
+      <button class="an-card" onclick="openList('tutti')"><svg class="an-ic"><use href="#an-all"/></svg><span><b>Anagrafica totale</b><small>Tutte le schede S-21</small></span></button>
+      <button class="an-nuovo" onclick="openForm(null, true)">+ Nuovo modulo S-21</button>
+    </div>
+  </div>
 </div>
-<input type="file" id="importFile" style="display:none" onchange="importData(event)">
-<!-- Pulsanti Account -->
-<hr>
-<div style="display:flex; gap:8px;">
-    <button class="btn btn-secondary" style="font-size:13px; padding:10px 12px; flex:1; color:#80242a; font-weight:700;" onclick="firebaseLogout()">Logout</button>
-<button class="btn btn-secondary" style="font-size:13px; padding:10px 12px; flex:1; color:#80242a; font-weight:700;" onclick="firebaseEliminaAccount()">Elimina Account</button>
- </div>
-        <a href="https://asarritzu-boop.github.io/Estrattore/" 
-   target="_blank" 
-   style="margin-top: 18px; font-size: 14px; color: var(--accent-maroon); text-decoration: underline; cursor: pointer;">
-  🔗 Vai all'Estrattore
-        </a>
+<div class="an-wrap an-corpo">
+  <div class="an-voci">
+      <button onclick="openGroups()"><svg class="an-ic" style="color:#0a62c2"><use href="#an-grp"/></svg><span><b>Gruppi di servizio</b><small>Composizione dei gruppi</small></span></button>
+      <button onclick="mostraReportFiliale()"><svg class="an-ic" style="color:#1d7a3e"><use href="#an-rep"/></svg><span><b>Report per la filiale</b><small>Riepilogo dei rapporti</small></span></button>
+      <button onclick="openHistory()"><svg class="an-ic" style="color:#9a5300"><use href="#an-arc"/></svg><span><b>Storico annuale</b><small>Archivio degli anni</small></span></button>
+  </div>
+  <div class="an-lato">
+      <h2>Strumenti</h2>
+      <div class="an-strumenti">
+        <button onclick="syncCloudAutomatica()"><svg class="an-ic" style="color:#0a62c2"><use href="#an-sync"/></svg>Sync</button>
+        <button onclick="mergeModuli()"><svg class="an-ic" style="color:#7a3db8"><use href="#an-dup"/></svg>Doppi</button>
+        <button onclick="condividiLinkModulo()"><svg class="an-ic" style="color:#1d7a3e"><use href="#an-link"/></svg>Link</button>
+        <button onclick="impostaCodiceCongregazione()"><svg class="an-ic" style="color:#9a5300"><use href="#an-key"/></svg>Codice</button>
+      </div>
+      <h2>Backup e dati</h2>
+      <div class="an-dati">
+        <button onclick="salvaSuCloud()"><svg class="an-ic" style="color:#0a62c2"><use href="#an-up"/></svg>Salva cloud</button>
+        <button onclick="ripristinaCloud()"><svg class="an-ic" style="color:#1d7a3e"><use href="#an-dn"/></svg>Ripristina cloud</button>
+        <button onclick="exportData()"><svg class="an-ic" style="color:#9a5300"><use href="#an-up"/></svg>Esporta backup</button>
+        <button onclick="document.getElementById('importFile').click()"><svg class="an-ic" style="color:#7a3db8"><use href="#an-dn"/></svg>Importa backup</button>
+      </div>
+      <input type="file" id="importAddFile" style="display:none" accept=".json" onchange="importaAggiuntivo(event)">
+      <input type="file" id="importFile" style="display:none" onchange="importData(event)">
+      <a class="an-estrattore" href="https://asarritzu-boop.github.io/Estrattore/" target="_blank" rel="noopener"><svg class="an-ic"><use href="#an-ext"/></svg>Apri Estrattore</a>
+      <div class="an-conto">
+        <button onclick="firebaseLogout()">Esci</button>
+        <button class="an-rischio" onclick="firebaseEliminaAccount()">Elimina account</button>
+      </div>
+  </div>
+</div>
     </div>
     </div>
 
