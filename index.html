@@ -558,14 +558,17 @@
 #home-screen .an-conto{display:flex;align-items:center;gap:28px;margin-top:auto;min-height:56px;padding-right:72px;border-top:1px solid #dddee6}
 #home-screen .an-conto button{background:none;padding:0;min-height:44px;font-weight:600;color:#80242a}
 #home-screen .an-conto .an-rischio{color:#b3261e}
-@media (min-width:800px){
-  #home-screen .an-testata{border-radius:0;padding-bottom:40px}
-  #home-screen h1{font-size:30px}
-  #home-screen .an-azioni{margin-top:40px}
-  #home-screen .an-card{font-size:32px;gap:24px}
-  #home-screen .an-nuovo{flex:0 0 280px}
-  #home-screen .an-corpo{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding-top:32px}
-  #home-screen .an-voci{gap:14px}
+@media (min-width:700px) and (orientation:portrait){
+  #home-screen h1{font-size:36px}
+  #home-screen .an-card{font-size:34px;padding:36px}
+  #home-screen small{font-size:18px}
+  #home-screen .an-ic{width:32px;height:32px}
+  #home-screen .an-card .an-ic,#home-screen .an-voci .an-ic{width:42px;height:42px}
+  #home-screen .an-voci button{font-size:26px;gap:22px;padding:8px 28px}
+  #home-screen .an-nuovo{font-size:22px;min-height:72px}
+  #home-screen .an-strumenti button{font-size:18px;min-height:104px}
+  #home-screen .an-dati button{font-size:21px;justify-content:center;min-height:80px}
+  #home-screen h2,#home-screen .an-conto button,#home-screen #an-email,#home-screen .an-estrattore{font-size:18px}
 }
 /* Conto agli angoli, email al centro */
 #home-screen .an-conto{justify-content:space-between;gap:8px;padding-right:0;min-height:44px}
