@@ -567,6 +567,18 @@
   #home-screen .an-corpo{display:grid;grid-template-columns:2fr 1fr;gap:32px;padding-top:32px}
   #home-screen .an-voci{gap:14px}
 }
+/* Conto agli angoli, email al centro */
+#home-screen .an-conto{justify-content:space-between;gap:8px;padding-right:0;min-height:44px}
+#home-screen #an-email{flex:1;min-width:0;text-align:center;font-size:12px;color:#6b6b73;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#home-screen .an-estrattore{align-self:center;min-height:32px;padding:0 16px;font-size:13px}
+/* Spazi ridotti sul telefono, per non scorrere */
+@media (max-width:799px){
+  #home-screen .an-testata{padding-top:calc(16px + env(safe-area-inset-top));padding-bottom:16px}
+  #home-screen .an-card{padding-top:14px;padding-bottom:14px}
+  #home-screen .an-corpo{padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+  #home-screen .an-voci button,#home-screen .an-strumenti button{min-height:56px}
+  #home-screen .an-dati button{min-height:46px}
+}
 
 </style>
 </head>
@@ -664,8 +676,9 @@
       <input type="file" id="importFile" style="display:none" onchange="importData(event)">
       <a class="an-estrattore" href="https://asarritzu-boop.github.io/Estrattore/" target="_blank" rel="noopener"><svg class="an-ic"><use href="#an-ext"/></svg>Apri Estrattore</a>
       <div class="an-conto">
-        <button onclick="firebaseLogout()">Esci</button>
-        <button class="an-rischio" onclick="firebaseEliminaAccount()">Elimina account</button>
+  <button onclick="firebaseLogout()">Esci</button>
+  <span id="an-email"></span>
+  <button class="an-rischio" onclick="firebaseEliminaAccount()">Elimina account</button>
       </div>
   </div>
 </div>
@@ -5255,6 +5268,7 @@ try { onAuthStateChanged(auth, (user) => {
     const homeScreen = document.getElementById('home-screen');
     if (user) {
         loginScreen.style.display = 'none';
+        document.getElementById('an-email').textContent = user.email;
 if (!authReady) {
     homeScreen.style.display = 'flex';
     authReady = true;
