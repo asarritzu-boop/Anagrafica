@@ -776,6 +776,14 @@
                 <label style="display: flex; align-items: center; font-size: 14px;"><input type="checkbox" class="role-chk" value="servitore" onchange="renderList()" style="width:18px; height:18px; margin-right:8px;"> Servitore</label>
                 <label style="display: flex; align-items: center; font-size: 14px;"><input type="checkbox" class="role-chk" value="p_regolare" onchange="renderList()" style="width:18px; height:18px; margin-right:8px;"> P. Regolare</label>
                 <label style="display: flex; align-items: center; font-size: 14px;"><input type="checkbox" class="role-chk" value="p_speciale" onchange="renderList()" style="width:18px; height:18px; margin-right:8px;"> P. Speciale</label>
+                                <label style="display: flex; align-items: center; font-size: 14px;"><input type="checkbox" class="role-chk" value="missionario" onchange="renderList()" style="width:18px; height:18px; margin-right:8px;"> Missionari</label>
+                                <label style="display: flex; align-items: center; font-size: 14px;"><input type="checkbox" class="role-chk" value="ausiliario" onchange="renderList()" style="width:18px; height:18px; margin-right:8px;"> Pionieri ausiliari</label>
+                <select id="filter-aus-periodo" onchange="renderList()">
+                    <option value="corso">Mese in corso</option>
+                    <option value="scorso">Mese scorso</option>
+                    <option value="entrambi">Entrambi</option>
+                </select>
+                <label style="display: flex; align-items: center; font-size: 14px;"><input type="checkbox" class="role-chk" value="proclamatore" onchange="renderList()" style="width:18px; height:18px; margin-right:8px;"> Proclamatori</label>
             </div>
         </div>
         <div style="background: #f9f9f9; padding: 10px; border-radius: 8px; border: 1px solid #eee;">
@@ -1850,6 +1858,7 @@ function resetFilters() {
     
     // 2. Deseleziona tutte le checkbox dei filtri (Incarichi e Caratteristiche)
     document.querySelectorAll('.role-chk, .trait-chk').forEach(cb => cb.checked = false);
+        document.getElementById('filter-aus-periodo').value = 'corso';
     
     // 3. IMPORTANTISSIMO: Riporta la visualizzazione su 'tutti' 
     // per annullare eventuali filtri "Pionieri", "Mancanti" o "Inattivi" dalla home
@@ -1886,7 +1895,9 @@ function renderList() {
         const nomeCompleto = (p.nome_cognome || (p.nome + ' ' + p.cognome) || '').toLowerCase();
         if (!nomeCompleto.includes(searchVal)) return false;
 
-        const matchRoles = selectedRoles.every(role => p[role] === true);
+                const matchRoles = selectedRoles
+            .filter(role => role !== 'proclamatore' && role !== 'ausiliario')
+            .every(role => p[role] === true);
         if (!matchRoles) return false;
 
         const matchTraits = selectedTraits.every(trait => p[trait] === true);
@@ -1917,6 +1928,25 @@ function renderList() {
         const annoScheda = parseInt(p.anno_servizio || 0);
         const schedaAggiornata = annoScheda === currentServiceYear;
         const mesiAttuali = schedaAggiornata ? (p.mesi_dati || []) : [];
+                // --- FILTRI AUSILIARI / PROCLAMATORI ---
+        const isAus = (d) => !!d && (d.aus === true || d.aus === 'true');
+        const ausInCorso = isAus(mesiAttuali[currentIdx]);
+
+        if (selectedRoles.includes('ausiliario')) {
+            const periodo = document.getElementById('filter-aus-periodo').value;
+            const storico = JSON.parse(localStorage.getItem('storico_congregazione') || '[]');
+            const ausScorso = isAus(statGetMeseDati(p,
+                currentIdx === 0 ? 11 : currentIdx - 1,
+                currentIdx === 0 ? currentServiceYear - 1 : currentServiceYear,
+                null, storico));
+
+            if (periodo === 'corso' && !ausInCorso) return false;
+            if (periodo === 'scorso' && !ausScorso) return false;
+            if (periodo === 'entrambi' && !ausInCorso && !ausScorso) return false;
+        }
+
+        if (selectedRoles.includes('proclamatore') &&
+            (p.p_regolare || p.p_speciale || p.missionario || ausInCorso)) return false;
 
      // --- CALCOLO INATTIVITÀ ---
         // Il mese corrente è escluso: si conta a ritroso dal mese PRECEDENTE
